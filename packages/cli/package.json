@@ -1,0 +1,36 @@
+{
+  "name": "@tatya/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "tatya": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.8.0",
+    "@inquirer/prompts": "^7.5.0",
+    "@tatya/channels": "workspace:*",
+    "@tatya/code": "workspace:*",
+    "@tatya/core": "workspace:*",
+    "@tatya/cron": "workspace:*",
+    "@tatya/gateway": "workspace:*",
+    "@tatya/llm": "workspace:*",
+    "@tatya/memory": "workspace:*",
+    "@tatya/pipeline": "workspace:*",
+    "@tatya/plugins": "workspace:*",
+    "@tatya/sessions": "workspace:*",
+    "@tatya/voice": "workspace:*",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "croner": "^9.1.0",
+    "ora": "^8.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "price-compare-india",
+  "version": "1.0.0",
+  "description": "Compare product prices across Indian e-commerce websites like Amazon India, Flipkart, Myntra, Snapdeal, Croma, and more to find the best deal",
+  "author": "tatya",
+  "tags": [
+    "shopping",
+    "ecommerce",
+    "price",
+    "comparison",
+    "india"
+  ],
+  "tools": [
+    {
+      "name": "compare_prices",
+      "description": "Search for a product across multiple Indian e-commerce websites and return price comparison with links. Searches Amazon India, Flipkart, Myntra, Snapdeal, Croma, and others.",
+      "parameters": {
+        "product": {
+          "type": "string",
+          "description": "Product name to search for (e.g., 'Samsung Galaxy S24', 'Sony WH-1000XM5', 'Nike Air Max')",
+          "required": true
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category hint (e.g., 'electronics', 'fashion', 'home', 'books') to narrow search results",
+          "required": false
+        }
+      },
+      "implementation": "const product = args.product;\nconst category = args.category || '';\n\nconst sites = [\n  { name: 'Amazon India', query: `${product} site:amazon.in`, icon: '🛒' },\n  { name: 'Flipkart', query: `${product} site:flipkart.com`, icon: '🛍️' },\n  { name: 'Myntra', query: `${product} site:myntra.com`, icon: '👗' },\n  { name: 'Snapdeal', query: `${product} site:snapdeal.com`, icon: '🏷️' },\n  { name: 'Croma', query: `${product} site:croma.com`, icon: '🖥️' },\n  { name: 'Reliance Digital', query: `${product} site:reliancedigital.in`, icon: '📱' },\n  { name: 'Tata CLiQ', query: `${product} site:tatacliq.com`, icon: '🏪' },\n  { name: 'Vijay Sales', query: `${product} site:vijaysales.com`, icon: '💳' }\n];\n\nconst results = [];\n\nfor (const site of sites) {\n  try {\n    const searchResult = await tools.web_search({ query: site.query });\n    if (searchResult && searchResult.length > 0) {\n      const topResults = searchResult.slice(0, 3);\n      for (const r of topResults) {\n        // Try to extract price from title or snippet (₹ pattern)\n        const priceMatch = (r.title + ' ' + (r.snippet || '')).match(/₹[\\d,]+(?:\\.\\d+)?/);\n        const price = priceMatch ? priceMatch[0] : 'Price not found';\n        results.push({\n          site: site.name,\n          icon: site.icon,\n          title: r.title,\n          price: price,\n          url: r.url,\n          snippet: r.snippet || ''\n        });\n      }\n    }\n  } catch (e) {\n    results.push({\n      site: site.name,\n      icon: site.icon,\n      title: 'Search failed',\n      price: 'N/A',\n      url: '',\n      snippet: `Error: ${e.message}`\n    });\n  }\n}\n\n// Group by site\nconst grouped = {};\nfor (const r of results) {\n  if (!grouped[r.site]) grouped[r.site] = [];\n  grouped[r.site].push(r);\n}\n\n// Find lowest price\nlet bestDeal = null;\nconst priceNums = results\n  .filter(r => r.price !== 'Price not found' && r.price !== 'N/A')\n  .map(r => ({ ...r, priceNum: parseFloat(r.price.replace(/[₹,]/g, '')) }))\n  .sort((a, b) => a.priceNum - b.priceNum);\n\nif (priceNums.length > 0) {\n  bestDeal = priceNums[0];\n}\n\nreturn JSON.stringify({\n  product: product,\n  category: category || 'all',\n  totalResults: results.length,\n  sitesChecked: sites.length,\n  results: results,\n  groupedBySite: grouped,\n  bestDeal: bestDeal,\n  priceRange: priceNums.length > 0 ? {\n    lowest: priceNums[0].priceNum,\n    highest: priceNums[priceNums.length - 1].priceNum,\n    savings: priceNums[priceNums.length - 1].priceNum - priceNums[0].priceNum\n  } : null\n}, null, 2);"
+    },
+    {
+      "name": "find_best_deal",
+      "description": "Find the absolute best deal for a product across Indian e-commerce sites. Returns only the top 3 cheapest options with direct links.",
+      "parameters": {
+        "product": {
+          "type": "string",
+          "description": "Product name to find the best deal for",
+          "required": true
+        },
+        "max_budget": {
+          "type": "string",
+          "description": "Maximum budget in INR (e.g., '30000'). Only shows results within this budget.",
+          "required": false
+        }
+      },
+      "implementation": "const product = args.product;\nconst maxBudget = args.max_budget ? parseFloat(args.max_budget) : null;\n\nconst sites = [\n  { name: 'Amazon India', query: `${product} site:amazon.in` },\n  { name: 'Flipkart', query: `${product} site:flipkart.com` },\n  { name: 'Snapdeal', query: `${product} site:snapdeal.com` },\n  { name: 'Croma', query: `${product} site:croma.com` },\n  { name: 'Reliance Digital', query: `${product} site:reliancedigital.in` },\n  { name: 'Tata CLiQ', query: `${product} site:tatacliq.com` },\n  { name: 'Vijay Sales', query: `${product} site:vijaysales.com` }\n];\n\nconst allResults = [];\n\nfor (const site of sites) {\n  try {\n    const searchResult = await tools.web_search({ query: site.query });\n    if (searchResult && searchResult.length > 0) {\n      for (const r of searchResult.slice(0, 2)) {\n        const priceMatch = (r.title + ' ' + (r.snippet || '')).match(/₹[\\d,]+(?:\\.\\d+)?/);\n        if (priceMatch) {\n          const priceNum = parseFloat(priceMatch[0].replace(/[₹,]/g, ''));\n          if (!maxBudget || priceNum <= maxBudget) {\n            allResults.push({\n              site: site.name,\n              title: r.title,\n              price: priceMatch[0],\n              priceNum: priceNum,\n              url: r.url\n            });\n          }\n        }\n      }\n    }\n  } catch (e) {\n    // skip failed sites\n  }\n}\n\nallResults.sort((a, b) => a.priceNum - b.priceNum);\nconst top3 = allResults.slice(0, 3);\n\nreturn JSON.stringify({\n  product: product,\n  maxBudget: maxBudget || 'No limit',\n  topDeals: top3,\n  totalOptionsFound: allResults.length,\n  savings: top3.length >= 2 ? `Cheapest is ₹${top3[0].priceNum} vs ₹${top3[top3.length-1].priceNum} (Save ₹${top3[top3.length-1].priceNum - top3[0].priceNum})` : 'Not enough results to compare'\n}, null, 2);"
+    },
+    {
+      "name": "price_alert_setup",
+      "description": "Search for a product's current price and provide details needed to set up a price drop alert. Returns current prices and suggested alert thresholds.",
+      "parameters": {
+        "product": {
+          "type": "string",
+          "description": "Product name to set up a price alert for",
+          "required": true
+        },
+        "target_price": {
+          "type": "string",
+          "description": "Target price in INR at which you want to be notified (e.g., '15000')",
+          "required": true
+        }
+      },
+      "implementation": "const product = args.product;\nconst targetPrice = parseFloat(args.target_price);\n\nconst sites = [\n  { name: 'Amazon India', query: `${product} site:amazon.in` },\n  { name: 'Flipkart', query: `${product} site:flipkart.com` },\n  { name: 'Croma', query: `${product} site:croma.com` },\n  { name: 'Reliance Digital', query: `${product} site:reliancedigital.in` },\n  { name: 'Tata CLiQ', query: `${product} site:tatacliq.com` }\n];\n\nconst currentPrices = [];\n\nfor (const site of sites) {\n  try {\n    const searchResult = await tools.web_search({ query: site.query });\n    if (searchResult && searchResult.length > 0) {\n      for (const r of searchResult.slice(0, 2)) {\n        const priceMatch = (r.title + ' ' + (r.snippet || '')).match(/₹[\\d,]+(?:\\.\\d+)?/);\n        if (priceMatch) {\n          const priceNum = parseFloat(priceMatch[0].replace(/[₹,]/g, ''));\n          currentPrices.push({\n            site: site.name,\n            title: r.title,\n            currentPrice: priceNum,\n            priceFormatted: priceMatch[0],\n            url: r.url,\n            belowTarget: priceNum <= targetPrice,\n            difference: priceNum - targetPrice\n          });\n        }\n      }\n    }\n  } catch (e) {\n    // skip\n  }\n}\n\ncurrentPrices.sort((a, b) => a.currentPrice - b.currentPrice);\n\nconst anyBelowTarget = currentPrices.some(p => p.belowTarget);\n\nreturn JSON.stringify({\n  product: product,\n  targetPrice: targetPrice,\n  currentPrices: currentPrices,\n  cheapestCurrent: currentPrices.length > 0 ? currentPrices[0].currentPrice : null,\n  alreadyBelowTarget: anyBelowTarget,\n  alertNeeded: !anyBelowTarget,\n  message: anyBelowTarget \n    ? `🎉 Good news! ${product} is already available at ₹${currentPrices.find(p => p.belowTarget).currentPrice} which is at or below your target of ₹${targetPrice}`\n    : `⏳ ${product} cheapest price is ₹${currentPrices[0]?.currentPrice || 'N/A'}, which is ₹${currentPrices[0]?.difference || 'N/A'} above your target of ₹${targetPrice}. Set up alert to monitor.`\n}, null, 2);"
+    }
+  ],
+  "hooks": []
+}

@@ -1,0 +1,16 @@
+{
+  "name": "test-ping",
+  "version": "1.0.0",
+  "description": "A simple test skill with a ping tool.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "ping",
+      "description": "Returns 'pong'",
+      "parameters": {},
+      "implementation": "const result = 'pong'; return JSON.stringify({ result });"
+    }
+  ],
+  "hooks": []
+}

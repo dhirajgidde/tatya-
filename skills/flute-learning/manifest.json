@@ -1,0 +1,46 @@
+{
+  "name": "flute-learning",
+  "version": "1.0.0",
+  "description": "Provides lessons, tutorials, and explanations for learning to play the flute.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "get_lesson",
+      "description": "Get a detailed lesson on a specific flute learning topic.",
+      "parameters": {
+        "topic": {
+          "type": "string",
+          "description": "The flute topic to learn about (e.g., 'basics', 'holding-flute', 'embouchure-basics', 'first-notes', 'reading-music', 'posture', 'finger-positions').",
+          "required": true
+        }
+      },
+      "implementation": "const lessons = { 'basics': 'बासरी शिकण्यासाठी, सर्वात आधी बासरी योग्य प्रकारे कशी धरावी आणि ओठांची योग्य स्थिती (embouchure) कशी करावी हे महत्त्वाचं हाय. श्वास घेण्याचं आणि सोडण्याचं तंत्र शिकून घ्या.', 'holding-flute': 'बासरी दोन्ही हातांनी आरामात धरा. डावा हात वरच्या भागाला आणि उजवा हात खालच्या भागाला असेल. बोटं होल्सवर हलकेच ठेवा.', 'embouchure-basics': 'एम्बुश्यूर म्हणजे ओठांची अशी स्थिती ज्यामुळे बासरीत योग्य हवा जाते आणि स्पष्ट आवाज येतो. ओठ थोडे घट्ट करून हलकेच फुंकर मारा.', 'first-notes': 'बासरीवर पहिला आवाज काढण्यासाठी, ओठ योग्य स्थितीत ठेवून हळूवार फुंकर मारा. योग्य दाब दिल्यास आवाज येईल.', 'reading-music': 'संगीत वाचायला शिकण्यासाठी नोट्स (स्वर) आणि रिदम (ताल) समजून घ्या. स्टाफ, क्लिफ आणि नोट्सची ओळख करून घ्या.', 'posture': 'बासरी वाजवताना तुमची पाठ सरळ ठेवा आणि खांदे आरामशीर ठेवा. योग्य आसनमुळे श्वास घेणे सोपे होते.', 'finger-positions': 'प्रत्येक नोटसाठी बासरीवर विशिष्ट बोटांची स्थिती असते. फिंगरिंग चार्ट्स वापरून नोट्स वाजवायला शिका.' }; return JSON.stringify({ lesson: lessons[args.topic] || 'या विषयावर अजून माहिती उपलब्ध न्हाय.' });"
+    },
+    {
+      "name": "get_song_tutorial",
+      "description": "Get a tutorial for playing a simple song on the flute.",
+      "parameters": {
+        "song_name": {
+          "type": "string",
+          "description": "The name of the simple song to get a tutorial for (e.g., 'twinkle-twinkle', 'happy-birthday', 'ode-to-joy', 'mary-had-a-little-lamb').",
+          "required": true
+        }
+      },
+      "implementation": "const songs = { 'twinkle-twinkle': 'Twinkle, Twinkle Little Star (C major): C-C G-G A-A G | F-F E-E D-D C | G-G F-F E-E D | G-G F-F E-E D | C-C G-G A-A G | F-F E-E D-D C.', 'happy-birthday': 'Happy Birthday (G major): G-G A-G C-B | G-G A-G D-C | G-G G-E C-B A | F-F E-C D-C.', 'ode-to-joy': 'Ode to Joy (C major): E-E F-G G-F E-D C-C D-E E-D D.', 'mary-had-a-little-lamb': 'Mary Had A Little Lamb (G major): B-A G-A B-B B | A-A A B-B B | B-A G-A B-B B.' }; return JSON.stringify({ tutorial: songs[args.song_name] || 'या गाण्यासाठी ट्यूटोरियल उपलब्ध न्हाय.' });"
+    },
+    {
+      "name": "explain_flute_concept",
+      "description": "Explain a specific concept related to playing the flute.",
+      "parameters": {
+        "concept": {
+          "type": "string",
+          "description": "The flute concept to explain (e.g., 'chromatic-scale', 'articulation', 'vibrato', 'dynamics', 'intonation').",
+          "required": true
+        }
+      },
+      "implementation": "const concepts = { 'chromatic-scale': 'क्रोमॅटिक स्केल म्हणजे बारा स्वरांचा क्रम, ज्यात प्रत्येक नोट अर्ध्या टोनच्या अंतरावर असते. बासरीवर ही स्केल वाजवण्यासाठी सर्व बोटांच्या पोझिशन्स शिकाव्या लागतात.', 'articulation': 'आर्टिक्युलेशन म्हणजे नोट्स स्पष्ट आणि वेगळ्या वाजवणे. यासाठी जिभेचा वापर केला जातो, ज्यामुळे प्रत्येक नोटची सुरुवात आणि शेवट स्पष्ट होतो.', 'vibrato': 'व्हायब्रेटो म्हणजे आवाजात हलके बदल करून त्याला कंपन देणं. यामुळे आवाजाला अधिक भावना आणि खोली येते.', 'dynamics': 'डायनॅमिक्स म्हणजे आवाजाची तीव्रता नियंत्रित करणे – कधी मोठा आवाज (forte) तर कधी हळू आवाज (piano) वाजवणे. यामुळे संगीतात वैविध्य येतं.', 'intonation': 'इंटोनेशन म्हणजे नोट्स योग्य उंचीवर (pitch) वाजवणे. बासरीवर प्रत्येक नोट अचूक वाजतेय की न्हाय हे तपासणं महत्त्वाचं असतं.' }; return JSON.stringify({ explanation: concepts[args.concept] || 'या संकल्पनेवर अजून माहिती उपलब्ध न्हाय.' });"
+    }
+  ],
+  "hooks": []
+}

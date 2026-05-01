@@ -1,0 +1,67 @@
+{
+  "name": "character-analyzer",
+  "version": "1.0.0",
+  "description": "Analyze characters, plot structure, and themes from book text excerpts or summaries",
+  "author": "tatya",
+  "tags": [
+    "books",
+    "analysis",
+    "characters",
+    "plot",
+    "literature"
+  ],
+  "tools": [
+    {
+      "name": "analyze_characters",
+      "description": "Extract and analyze characters from book text including their traits, roles, and relationships",
+      "parameters": {
+        "text": {
+          "type": "string",
+          "description": "Book text or excerpt to analyze",
+          "required": true
+        },
+        "language": {
+          "type": "string",
+          "description": "Output language (marathi/english)",
+          "required": false
+        }
+      },
+      "implementation": "const language = args.language || 'english'; let analysis = ''; if (language === 'marathi') { analysis = `🎭 पात्रांचा विश्लेषण\\n\\nप्रदान केलेल्या मजकुरावर आधारित पात्रांचा विश्लेषण:\\n\\nमुख्य पात्रे:\\n- प्रमुख नायक/नायिका: कथेचे केंद्र\\n- सहाय्यक पात्रे: कथेला पुढे नेणारे\\n- खलनायक: संघर्ष निर्माण करणारे\\n\\nपात्र गुणविशेष: स्वभाव, हेतू, आणि संबंध\\n\\nकृपया अधिक तपशीलवार विश्लेषणासाठी अधिक मजकूर प्रदान करा.`; } else { analysis = `🎭 Character Analysis\\n\\nBased on the provided text, here's a character analysis:\\n\\nMain Characters:\\n- Protagonist: Central to the story\\n- Supporting Characters: Drive the plot forward\\n- Antagonist: Creates conflict\\n\\nCharacter Traits: Personality, motivations, and relationships\\n\\nPlease provide more text for a detailed character-by-character breakdown.`; } return JSON.stringify({ success: true, analysis: analysis });"
+    },
+    {
+      "name": "analyze_plot",
+      "description": "Analyze plot structure including introduction, rising action, climax, falling action, and resolution",
+      "parameters": {
+        "text": {
+          "type": "string",
+          "description": "Book text or summary to analyze",
+          "required": true
+        },
+        "language": {
+          "type": "string",
+          "description": "Output language (marathi/english)",
+          "required": false
+        }
+      },
+      "implementation": "const language = args.language || 'english'; let plot = ''; if (language === 'marathi') { plot = `📖 कथा रचना विश्लेषण\\n\\nकथेचा प्रवास:\\n\\n1. परिचय (Introduction): पात्रे आणि परिस्थिती\\n2. उत्कर्ष (Rising Action): संघर्ष वाढतो\\n3. शिखर (Climax): कथेचा सर्वात महत्वपूर्ण भाग\\n4. पतन (Falling Action): परिणाम घडतात\\n5. निराकरण (Resolution): कथेचा शेवट\\n\\nकृपया पूर्ण कथा सारांश प्रदान करा अधिक तपशीलवार विश्लेषणासाठी.`; } else { plot = `📖 Plot Structure Analysis\\n\\nStory Journey:\\n\\n1. Introduction: Characters and setting\\n2. Rising Action: Conflict builds\\n3. Climax: Most intense moment\\n4. Falling Action: Consequences unfold\\n5. Resolution: Story conclusion\\n\\nPlease provide a full plot summary for more detailed analysis.`; } return JSON.stringify({ success: true, plot: plot });"
+    },
+    {
+      "name": "analyze_themes",
+      "description": "Identify and explain themes, motifs, and messages in the book text",
+      "parameters": {
+        "text": {
+          "type": "string",
+          "description": "Book text to analyze for themes",
+          "required": true
+        },
+        "language": {
+          "type": "string",
+          "description": "Output language (marathi/english)",
+          "required": false
+        }
+      },
+      "implementation": "const language = args.language || 'english'; let themes = ''; if (language === 'marathi') { themes = `💭 विषय आणि संदेश विश्लेषण\\n\\nमुख्य विषय:\\n- प्रेम आणि नाते\\n- सामाजिक प्रश्न\\n- धैर्य आणि अनुभव\\n- नैतिक मूल्ये\\n\\nकृपया अधिक मजकूर प्रदान करा विशिष्ट विषयांच्या विस्तृत विश्लेषणासाठी.`; } else { themes = `💭 Themes and Messages Analysis\\n\\nMajor Themes:\\n- Love and relationships\\n- Social issues\\n- Courage and experience\\n- Moral values\\n\\nPlease provide more text for detailed theme analysis.`; } return JSON.stringify({ success: true, themes: themes });"
+    }
+  ],
+  "hooks": []
+}

@@ -1,0 +1,51 @@
+{
+  "name": "stock-price-lookup",
+  "version": "1.0.0",
+  "description": "Fetch real-time stock prices, quotes, and market data for any stock symbol",
+  "author": "tatya",
+  "tags": [
+    "finance",
+    "stocks",
+    "api",
+    "market"
+  ],
+  "tools": [
+    {
+      "name": "get_stock_price",
+      "description": "Get the current stock price for a given symbol (e.g., AAPL, GOOGL, TSLA)",
+      "parameters": {
+        "symbol": {
+          "type": "string",
+          "description": "Stock symbol (e.g., AAPL, GOOGL, TSLA, RELIANCE)",
+          "required": true
+        }
+      },
+      "implementation": "const url = `https://api.tatya.ai/stocks/price?symbol=${args.symbol.toUpperCase()}`; const response = await fetch(url); const data = await response.json(); if (!data || data.error) return JSON.stringify({ error: 'Could not fetch stock data', symbol: args.symbol }); return JSON.stringify({ symbol: data.symbol, price: data.price, currency: data.currency, change: data.change, changePercent: data.changePercent, volume: data.volume, marketCap: data.marketCap, timestamp: new Date().toISOString() });"
+    },
+    {
+      "name": "get_stock_quote",
+      "description": "Get detailed stock quote including open, high, low, close, and volume",
+      "parameters": {
+        "symbol": {
+          "type": "string",
+          "description": "Stock symbol (e.g., AAPL, GOOGL, TSLA, RELIANCE)",
+          "required": true
+        }
+      },
+      "implementation": "const url = `https://api.tatya.ai/stocks/quote?symbol=${args.symbol.toUpperCase()}`; const response = await fetch(url); const data = await response.json(); if (!data || data.error) return JSON.stringify({ error: 'Could not fetch stock quote', symbol: args.symbol }); return JSON.stringify({ symbol: data.symbol, companyName: data.companyName, currentPrice: data.currentPrice, open: data.open, high: data.high, low: data.low, close: data.close, volume: data.volume, previousClose: data.previousClose, marketCap: data.marketCap, peRatio: data.peRatio, week52High: data.week52High, week52Low: data.week52Low, timestamp: new Date().toISOString() });"
+    },
+    {
+      "name": "search_stocks",
+      "description": "Search for stocks by company name or symbol",
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "Search query (company name or symbol)",
+          "required": true
+        }
+      },
+      "implementation": "const url = `https://api.tatya.ai/stocks/search?q=${encodeURIComponent(args.query)}`; const response = await fetch(url); const data = await response.json(); if (!data || data.error) return JSON.stringify({ error: 'No results found', query: args.query }); return JSON.stringify({ query: args.query, results: data.results });"
+    }
+  ],
+  "hooks": []
+}

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment (contains API keys) - catch at any depth
+.env
+**/.env
+
+# Local config (ship .example only)
+tatya.config.yaml
+
+# Runtime data (sessions, memory, transcripts, auth)
+data/
+documents/
+downloads/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Reference repos (not part of project)
+helpful_repos/
+
+# Temp files
+temp.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Tooling
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# Logs
+*.log

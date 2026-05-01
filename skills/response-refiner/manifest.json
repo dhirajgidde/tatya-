@@ -1,0 +1,31 @@
+{
+  "name": "response-refiner",
+  "version": "1.0.0",
+  "description": "Refines generated responses for completeness, accuracy, consistency, formatting, and user intent before delivery.",
+  "author": "tatya",
+  "tags": [
+    "utility",
+    "internal",
+    "auto"
+  ],
+  "tools": [
+    {
+      "name": "refine_response",
+      "description": "Evaluates and refines a draft response for quality before sending to the user.",
+      "parameters": {
+        "draft_response": {
+          "type": "string",
+          "description": "The draft response text to be evaluated and refined.",
+          "required": true
+        },
+        "user_intent": {
+          "type": "string",
+          "description": "The original user intent or query that the response is addressing.",
+          "required": true
+        }
+      },
+      "implementation": "async (args) => {\n  const { draft_response, user_intent } = args;\n  // This is a placeholder for the actual refining logic.\n  // In a real scenario, this would involve a complex evaluation and rewriting process.\n  // For now, it simply returns the draft response, simulating a 'pass-through' for high-quality drafts.\n  console.log(`Refining response for intent: ${user_intent}`);\n  console.log(`Draft response: ${draft_response}`);\n  // Here, you would call another LLM or a sophisticated text processing engine\n  // to perform the actual refinement based on the criteria.\n  // Example: const refined = await call_llm_for_refinement(draft_response, user_intent);\n  // return refined;\n  return { refined_response: draft_response };\n}"
+    }
+  ],
+  "hooks": []
+}

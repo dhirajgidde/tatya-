@@ -1,0 +1,28 @@
+{
+  "name": "@tatya/memory",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" } },
+  "scripts": { "build": "tsc", "dev": "tsc --watch", "clean": "rm -rf dist" },
+  "dependencies": {
+    "@tatya/core": "workspace:*",
+    "better-sqlite3": "^11.7.0"
+  },
+  "peerDependencies": {
+    "openai": "^4.82.0",
+    "node-llama-cpp": "^3.0.0",
+    "@google/generative-ai": "^0.21.0"
+  },
+  "peerDependenciesMeta": {
+    "openai": { "optional": true },
+    "node-llama-cpp": { "optional": true },
+    "@google/generative-ai": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "openai": "^4.82.0",
+    "typescript": "^5.7.3"
+  }
+}

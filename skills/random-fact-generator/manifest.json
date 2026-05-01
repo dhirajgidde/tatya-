@@ -1,0 +1,22 @@
+{
+  "name": "random-fact-generator",
+  "version": "1.0.0",
+  "description": "Retrieve a random fact, optionally filtered by category.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "get_random_fact",
+      "description": "Retrieve a random fact, optionally filtered by category.",
+      "parameters": {
+        "category": {
+          "type": "string",
+          "description": "Optional category for the fact (e.g., history, science, tech, general).",
+          "required": false
+        }
+      },
+      "implementation": "const categories = args.category ? [args.category] : ['history', 'science', 'tech', 'general']; const randomCategory = categories[Math.floor(Math.random() * categories.length)]; const facts = { 'history': ['The Great Wall of China is not visible from space with the naked eye.', 'The shortest war in history was between Britain and Zanzibar on August 27, 1896. It lasted only 38 minutes.'], 'science': ['A group of owls is called a parliament.', \"The human brain weighs about 3 pounds but uses 20% of the body's oxygen and calories.\"], 'tech': ['The first computer mouse was made of wood.', 'The QWERTY keyboard was designed to slow down typists to prevent typewriter jams.'], 'general': ['The average person walks the equivalent of five times around the world in their lifetime.', 'Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still perfectly edible.'] }; const factList = facts[randomCategory] || facts['general']; return JSON.stringify({ fact: factList[Math.floor(Math.random() * factList.length)] });"
+    }
+  ],
+  "hooks": []
+}

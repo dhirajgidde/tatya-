@@ -1,0 +1,56 @@
+{
+  "name": "python-tutor",
+  "version": "1.0.0",
+  "description": "An interactive Python tutorial guide with lessons, examples, and concept explanations.",
+  "author": "tatya",
+  "tags": [
+    "education",
+    "python",
+    "programming"
+  ],
+  "tools": [
+    {
+      "name": "get_python_lesson",
+      "description": "Get a detailed lesson on a specific Python topic like basics, data types, control flow, functions, etc.",
+      "parameters": {
+        "topic": {
+          "type": "string",
+          "description": "The Python topic to learn about (e.g., 'basics', 'variables', 'data-types', 'operators', 'control-flow', 'functions', 'modules', 'classes', 'file-io', 'error-handling', 'libraries')",
+          "required": true
+        }
+      },
+      "implementation": "if args.topic == 'basics': return 'Python basics cover variables, data types, and simple print statements.' elif args.topic == 'variables': return 'Variables are used to store data values. They can be of various types like integers, strings, etc.' else: return 'Lesson not found for this topic yet. Try a different topic.' "
+    },
+    {
+      "name": "list_python_topics",
+      "description": "List all available Python tutorial topics to learn from.",
+      "parameters": {},
+      "implementation": "return 'Available topics: basics, variables, data-types, operators, control-flow, functions, modules, classes, file-io, error-handling, libraries'"
+    },
+    {
+      "name": "get_python_example",
+      "description": "Get code examples for specific Python patterns and features.",
+      "parameters": {
+        "pattern": {
+          "type": "string",
+          "description": "The pattern to get an example for (e.g., 'hello-world', 'loops', 'functions', 'lists', 'dictionaries')",
+          "required": true
+        }
+      },
+      "implementation": "if args.pattern == 'hello-world': return 'print(\"Hello, Python!\")' elif args.pattern == 'loops': return 'for i in range(5):\n  print(i)' else: return 'Example not found for this pattern yet. Try a different pattern.' "
+    },
+    {
+      "name": "explain_python_concept",
+      "description": "Get a simple explanation of any Python concept.",
+      "parameters": {
+        "concept": {
+          "type": "string",
+          "description": "The Python concept to explain (e.g., 'PEP8', 'scope', 'comprehensions', 'decorators', 'generators')",
+          "required": true
+        }
+      },
+      "implementation": "if args.concept == 'PEP8': return 'PEP 8 is a style guide for Python code. It provides guidelines for writing clean, readable Python code.' else: return 'Concept explanation not found yet. Try a different concept.' "
+    }
+  ],
+  "hooks": []
+}

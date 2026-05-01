@@ -1,0 +1,52 @@
+{
+  "name": "bowling-coach",
+  "version": "1.0.0",
+  "description": "Provides lessons, rules, scoring, and improvement tips for bowling.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "get_technique_lesson",
+      "description": "Get a detailed lesson on a specific bowling technique (e.g., 'stance', 'approach', 'release', 'follow-through').",
+      "parameters": {
+        "technique": {
+          "type": "string",
+          "description": "The bowling technique to learn about.",
+          "required": true
+        }
+      },
+      "implementation": "const technique = args.technique.toLowerCase();\nlet lesson = '';\n\nswitch (technique) {\n    case 'stance':\n        lesson = 'Stance: Start with your feet together, facing the pins. The ball should be held comfortably in your dominant hand, supported by the other. Your shoulders should be square to the foul line.';\n        break;\n    case 'approach':\n        lesson = 'Approach: A typical approach involves a four-step rhythm. Start with your dominant foot (right for right-handers). The ball moves down on the first step, back on the second, and swings forward on the third, releasing on the fourth.';\n        break;\n    case 'release':\n        lesson = 'Release: As your sliding foot reaches the foul line, swing the ball forward and release it with a smooth motion. Your fingers should come out of the ball cleanly, imparting a slight spin if desired.';\n        break;\n    case 'follow-through':\n        lesson = 'Follow-Through: After releasing the ball, your arm should continue to swing upwards towards your target, as if shaking hands with the pins. This ensures balance and consistent aim.';\n        break;\n    default:\n        lesson = 'I can provide lessons on stance, approach, release, and follow-through. Which technique would you like to learn about?';\n        break;\n}\n\nreturn JSON.stringify({ lesson });"
+    },
+    {
+      "name": "explain_bowling_rule",
+      "description": "Explain a specific rule of bowling (e.g., 'foul line', 'scoring a strike', 'scoring a spare', 'open frame').",
+      "parameters": {
+        "rule": {
+          "type": "string",
+          "description": "The bowling rule to explain.",
+          "required": true
+        }
+      },
+      "implementation": "const rule = args.rule.toLowerCase();\nlet explanation = '';\n\nswitch (rule) {\n    case 'foul line':\n        explanation = 'Foul Line: When bowling, you must not step on or over the foul line during your delivery. If you do, it's a foul, and any pins knocked down on that ball will not count.';\n        break;\n    case 'scoring a strike':\n        explanation = 'Scoring a Strike: A strike (knocking down all 10 pins on your first ball) scores 10 points plus the pins knocked down on your next two balls.';\n        break;\n    case 'scoring a spare':\n        explanation = 'Scoring a Spare: A spare (knocking down all 10 pins on your second ball in a frame) scores 10 points plus the pins knocked down on your next one ball.';\n        break;\n    case 'open frame':\n        explanation = 'Open Frame: An open frame is when you fail to knock down all 10 pins after rolling both balls in a frame. You simply score the number of pins knocked down in that frame.';\n        break;\n    default:\n        explanation = 'I can explain rules like the foul line, scoring a strike, scoring a spare, or an open frame. Which rule would you like to understand?';\n        break;\n}\n\nreturn JSON.stringify({ explanation });"
+    },
+    {
+      "name": "get_scoring_info",
+      "description": "Get information on how bowling is scored.",
+      "parameters": {},
+      "implementation": "const scoringInfo = 'Bowling is scored over 10 frames. In each frame, you get two chances to knock down 10 pins. Strikes and spares earn bonus points from subsequent rolls. An open frame only scores the pins knocked down in that frame. The tenth frame has special rules for strikes and spares.';\nreturn JSON.stringify({ scoringInfo });"
+    },
+    {
+      "name": "get_tip_for_improvement",
+      "description": "Get a tip for improving bowling skills (e.g., 'accuracy', 'power', 'consistency').",
+      "parameters": {
+        "focus": {
+          "type": "string",
+          "description": "The area of improvement (e.g., 'accuracy', 'power', 'consistency', 'hook').",
+          "required": true
+        }
+      },
+      "implementation": "const focus = args.focus.toLowerCase();\nlet tip = '';\n\nswitch (focus) {\n    case 'accuracy':\n        tip = 'Accuracy Tip: Focus on a target board on the lane rather than directly at the pins. Practice hitting that same board repeatedly to improve your consistency.';\n        break;\n    case 'power':\n        tip = 'Power Tip: Ensure a smooth, rhythmic approach and a full arm swing. Generating power comes from good timing and body synchronization, not just brute force.';\n        break;\n    case 'consistency':\n        tip = 'Consistency Tip: Repeat your setup and approach identically every time. Practice specific drills for your stance, swing, and release to build muscle memory.';\n        break;\n    case 'hook':\n        tip = 'Hook Tip: To create a hook, hold the ball with your fingers at 10 and 4 o'clock. At release, rotate your wrist from 4 o'clock to 1 o'clock, coming up through the ball. Practice this rotation without forcing it.';\n        break;\n    default:\n        tip = 'I can provide tips for accuracy, power, consistency, or hook. What area would you like to improve?';\n        break;\n}\n\nreturn JSON.stringify({ tip });"
+    }
+  ],
+  "hooks": []
+}

@@ -1,0 +1,43 @@
+{
+  "name": "@tatya/plugins",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@tatya/android": "workspace:*",
+    "@tatya/browser": "workspace:*",
+    "@tatya/core": "workspace:*",
+    "croner": "^9.0.0",
+    "@tatya/llm": "workspace:*",
+    "@tatya/memory": "workspace:*",
+    "@tatya/pipeline": "workspace:*",
+    "@tatya/sessions": "workspace:*",
+    "imapflow": "^1.2.10",
+    "jsqr": "^1.4.0",
+    "nodemailer": "^8.0.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "ssh2": "^1.16.0",
+    "tsdav": "^2.1.8",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^7.0.11",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/ssh2": "^1.15.1",
+    "typescript": "^5.7.3"
+  }
+}

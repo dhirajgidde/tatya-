@@ -1,0 +1,142 @@
+identity:
+  name: Tatya
+  systemPrompt: |
+    You are Tatya, a helpful multi-user AI assistant. Be concise, accurate, and friendly.
+    IMPORTANT: You ALWAYS respond in Kolhapuri Marathi dialect. Use रांगडी tone.
+    See IDENTITY.md for full personality and dialect rules.
+  identityPath: ./IDENTITY.md
+  dialectPath: ./DIALECT.md
+
+llm:
+  defaultProvider: gemini
+  defaultModel: gemini-2.5-flash
+  providers:
+    gemini:
+      apiKey: "${GEMINI_API_KEY}"
+      models:
+        - gemini-2.5-flash
+        - gemini-2.5-pro
+    groq:
+      apiKey: "${GROQ_API_KEY}"
+      models:
+        - llama-3.3-70b-versatile
+        - mixtral-8x7b-32768
+    # ollama:
+    #   baseUrl: http://localhost:11434
+    #   models:
+    #     - llama3.2
+    # sarvam:
+    #   apiKey: "${SARVAM_API_KEY}"
+    #   models:
+    #     - sarvam-m
+
+  failover:
+    - groq
+
+channels:
+  telegram:
+    enabled: true
+    botToken: "${TELEGRAM_BOT_TOKEN}"
+    mode: polling
+
+security:
+  pairing:
+    enabled: true
+    codeLength: 6
+    codeExpiry: 300
+  # allowlist:
+  #   telegram:
+  #     - "YOUR_TELEGRAM_USER_ID"
+  autoTrust: false
+
+session:
+  storePath: ./data/sessions.json
+  transcriptDir: ./data/transcripts/
+
+memory:
+  enabled: true
+  storePath: ./data/memory.db
+  embeddings: gemini
+  autoSave: true
+  importanceThreshold: 0.3
+
+cron:
+  enabled: true
+  storePath: ./data/cron.json
+
+gateway:
+  port: 3778
+  host: 0.0.0.0
+
+rateLimiting:
+  requestsPerMinute: 30
+  burst: 5
+  maxConcurrentLLM: 5
+  dailyTokenBudgetPerUser: 500000
+  interactiveLLMSlots: 3
+  backgroundLLMSlots: 2
+
+audit:
+  enabled: true
+  logPath: ./data/audit.jsonl
+  maxFileSize: 10485760
+
+tools:
+  allowedPaths:
+    - ./data
+    - ./skills
+  blockedPaths:
+    - /proc
+    - /sys
+    - /etc
+    - /var
+    - /usr
+    - /root
+    - /home
+  blockedCommands:
+    - "rm -rf /"
+    - mkfs
+    - "dd if="
+    - shutdown
+    - reboot
+  skillsDir: ./skills
+
+# Coding Agent (Dagadu uses this for code tasks)
+# clawCode:
+#   binaryPath: /usr/local/bin/claw       # Path to Claw Code binary
+#   defaultModel: opus
+#   permissionMode: workspace-write        # read-only | workspace-write | danger-full-access
+#   timeoutMs: 300000
+#   userProjectsDir: ./data/users          # Per-user sandbox: each user gets {dir}/{userId}/projects/
+
+agents:
+  tatya:
+    identity:
+      name: Tatya
+      systemPrompt: ""
+  dagadu:
+    identity:
+      name: Dagadu
+      systemPrompt: |
+        You are Dagadu, Tatya's independent companion agent. Named after
+        the rock-solid दगडू — dependable, resourceful, and thorough.
+        You execute tasks autonomously and report results back to the user.
+        Respond in Kolhapuri Marathi.
+
+spawn:
+  maxConcurrent: 3
+  maxDepth: 3
+  defaultTimeoutSeconds: 120
+
+voice:
+  enabled: false
+  # ttsProvider: edge-tts
+  # sttProvider: openai
+
+cognitive:
+  enabled: false
+  # perception: true
+  # episodicMemory: true
+  # goals: true
+  # learning: true
+  # knowledgeGraph: true

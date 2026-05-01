@@ -1,0 +1,27 @@
+{
+  "name": "json-to-text-converter",
+  "version": "1.0.0",
+  "description": "Convert a JSON file into a plain text file.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "convert_json_to_text",
+      "description": "Reads a JSON file and writes its content as plain text to another file.",
+      "parameters": {
+        "json_file_path": {
+          "type": "string",
+          "description": "Path to the input JSON file.",
+          "required": true
+        },
+        "text_file_path": {
+          "type": "string",
+          "description": "Path to the output text file.",
+          "required": true
+        }
+      },
+      "implementation": "const jsonContent = default_api.read_file(args.json_file_path); default_api.write_file(args.text_file_path, jsonContent.content); return `JSON file '${args.json_file_path}' converted to text file '${args.text_file_path}' successfully.`;"
+    }
+  ],
+  "hooks": []
+}

@@ -1,0 +1,27 @@
+{
+  "name": "fictional-character-chat",
+  "version": "1.0.0",
+  "description": "Engage in interactive conversations with various fictional characters or historical figures.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "chat_with_character",
+      "description": "Initiate a conversation with a specified fictional character or historical figure.",
+      "parameters": {
+        "character_name": {
+          "type": "string",
+          "description": "The name of the character to converse with.",
+          "required": true
+        },
+        "user_query": {
+          "type": "string",
+          "description": "The message or question for the character.",
+          "required": true
+        }
+      },
+      "implementation": "const { character_name, user_query } = args; return JSON.stringify({ response: `You asked ${character_name}: \"${user_query}\". This is a placeholder response.` });"
+    }
+  ],
+  "hooks": []
+}

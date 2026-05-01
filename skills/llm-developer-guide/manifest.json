@@ -1,0 +1,46 @@
+{
+  "name": "llm-developer-guide",
+  "version": "1.0.0",
+  "description": "A guide for aspiring LLM developers, covering basics, architecture, model training, and application development.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "parameters": {},
+      "name": "get_llm_basics",
+      "description": "Explain the fundamental concepts of Large Language Models.",
+      "implementation": "\n        return JSON.stringify({\n            response: \"Large Language Models (LLMs) are advanced AI models trained on vast amounts of text data to understand, generate, and process human language. They are based on neural network architectures, primarily transformers, and can perform a wide range of natural language processing (NLP) tasks such as text generation, summarization, translation, and question answering. Their ability to learn complex patterns and contexts from data allows them to produce human-like text and understand nuanced instructions.\"\n        });\n        "
+    },
+    {
+      "implementation": "\n        return JSON.stringify({\n            response: \"The core architecture of most modern LLMs is the Transformer, introduced by Google in 2017. It consists of an encoder and a decoder (though many LLMs use only the decoder part). Key components include: 1. Self-Attention Mechanism: Allows the model to weigh the importance of different words in the input sequence when processing each word. 2. Positional Encoding: Since Transformers process words in parallel without inherent sequence understanding, positional encodings are added to input embeddings to provide information about the position of each word. 3. Feed-Forward Networks: Standard neural network layers applied to each position independently. 4. Residual Connections and Layer Normalization: Used to stabilize training and enable deeper networks.\"\n        });\n        ",
+      "parameters": {},
+      "name": "get_llm_architecture",
+      "description": "Describe the typical architecture of LLMs, including components like Transformers."
+    },
+    {
+      "implementation": "\n        return JSON.stringify({\n            response: \"LLM training typically involves two main phases: 1. Pre-training: Models are trained on massive datasets (billions of words from the internet, books, etc.) using unsupervised learning tasks, primarily predicting the next word in a sequence. This phase teaches the model grammar, facts, reasoning abilities, and general language understanding. 2. Fine-tuning: After pre-training, the model is further trained on smaller, task-specific datasets with supervised learning (e.g., for sentiment analysis, question answering). This phase adapts the general-purpose model to specific applications and improves its performance on those tasks. Techniques like Reinforcement Learning from Human Feedback (RLHF) are also used to align models with human preferences.\"\n        });\n        ",
+      "parameters": {},
+      "name": "get_model_training_overview",
+      "description": "Provide an overview of how LLMs are trained, including data, pre-training, and fine-tuning."
+    },
+    {
+      "implementation": "\n        return JSON.stringify({\n            response: \"Developing applications with LLMs usually involves: 1. API Integration: Using APIs from providers like OpenAI, Google, or Hugging Face to access pre-trained LLMs. 2. Prompt Engineering: Crafting effective prompts to guide the LLM's output for specific tasks. 3. Frameworks: Utilizing libraries and frameworks like LangChain or LlamaIndex to build complex LLM applications, manage prompts, integrate with external data sources, and orchestrate multiple LLM calls. 4. Fine-tuning (Optional): For highly specific tasks, fine-tuning a base LLM on custom data can yield better results. 5. Deployment: Deploying the application, often involving cloud platforms, to make it accessible to users.\"\n        });\n        ",
+      "parameters": {},
+      "name": "get_application_development_guide",
+      "description": "Guide on developing applications using LLMs, including APIs, frameworks, and deployment."
+    },
+    {
+      "parameters": {
+        "concept": {
+          "required": true,
+          "type": "string",
+          "description": "The LLM concept to explain."
+        }
+      },
+      "name": "explain_llm_concept",
+      "description": "Explain a specific LLM-related concept (e.g., \"transformer\", \"attention mechanism\", \"prompt engineering\").",
+      "implementation": "\n        let concept = args.concept.toLowerCase();\n        let explanations = {\n            \"transformer\": \"The Transformer is a deep learning model introduced in 2017 that relies on self-attention mechanisms to process input data. It's the foundational architecture for most modern LLMs, allowing parallel processing of sequences and capturing long-range dependencies efficiently.\",\n            \"attention mechanism\": \"Attention mechanisms allow an LLM to focus on different parts of the input sequence when producing an output. Specifically, 'self-attention' in Transformers helps the model weigh the importance of other words in the input relative to the current word being processed.\",\n            \"prompt engineering\": \"Prompt engineering is the art and science of designing effective prompts (inputs) for LLMs to achieve desired outputs. It involves structuring queries, providing context, examples, and instructions to guide the model's behavior.\",\n            \"fine-tuning\": \"Fine-tuning is the process of further training a pre-trained LLM on a smaller, task-specific dataset. This adapts the model's general knowledge to specific applications, improving its performance on those particular tasks.\",\n            \"token\": \"In the context of LLMs, a token is a fundamental unit of text that the model processes. It can be a word, a part of a word, or even a punctuation mark. LLMs break down input text into tokens for processing and generate output as sequences of tokens.\"\n        };\n        if (explanations[concept]) {\n            return JSON.stringify({ response: explanations[concept] });\n        } else {\n            return JSON.stringify({ response: `Sorry, I don't have a specific explanation for '${concept}' yet. Would you like me to try to find general information about it?` });\n        }\n        "
+    }
+  ],
+  "hooks": []
+}

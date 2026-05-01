@@ -1,0 +1,20 @@
+{
+  "name": "@tatya/voice",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" } },
+  "scripts": { "build": "tsc", "dev": "tsc --watch", "clean": "rm -rf dist" },
+  "dependencies": {
+    "@tatya/core": "workspace:*"
+  },
+  "optionalDependencies": {
+    "ws": "^8.18.0",
+    "node-edge-tts": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "@types/ws": "^8.5.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "book-review-generator",
+  "version": "1.0.0",
+  "description": "Generate book reviews in Marathi or English based on book content, summary, or plot details",
+  "author": "tatya",
+  "tags": [
+    "books",
+    "review",
+    "marathi",
+    "english",
+    "writing"
+  ],
+  "tools": [
+    {
+      "name": "generate_review",
+      "description": "Generate a book review based on book title, author, plot summary, and rating",
+      "parameters": {
+        "title": {
+          "type": "string",
+          "description": "Book title",
+          "required": true
+        },
+        "author": {
+          "type": "string",
+          "description": "Book author",
+          "required": true
+        },
+        "summary": {
+          "type": "string",
+          "description": "Brief plot summary",
+          "required": true
+        },
+        "rating": {
+          "type": "number",
+          "description": "Rating out of 5 or 10",
+          "required": false
+        },
+        "themes": {
+          "type": "string",
+          "description": "Key themes or genre",
+          "required": false
+        },
+        "language": {
+          "type": "string",
+          "description": "Output language (marathi/english)",
+          "required": false
+        },
+        "tone": {
+          "type": "string",
+          "description": "Review tone (formal/casual/enthusiastic)",
+          "required": false
+        }
+      },
+      "implementation": "const rating = args.rating || 5; const language = args.language || 'english'; const tone = args.tone || 'enthusiastic'; const themes = args.themes || 'General Fiction'; let review = ''; if (language === 'marathi') { review = `📚 पुस्तक समीक्षा\\n\\n**पुस्तक:** ${args.title}\\n**लेखक:** ${args.author}\\n**शैली:** ${themes}\\n\\n📖 आढावा:\\n${args.summary}\\n\\n⭐ माझे रेटिंग: ${rating}/5\\n\\nहे पुस्तक खूप छान आहे! लेखकाचे लेखन सरळ आणि सोपे आहे. कथा वाचणाऱ्याला शेवटपर्यंत बांधून ठेवते. ${tone === 'enthusiastic' ? 'खरंच मोहक कथा!' : 'चांगली आणि विचारणारी कथा.'}\\n\\n👍 मला आवडले!` } else { review = `📚 Book Review\\n\\n**Title:** ${args.title}\\n**Author:** ${args.author}\\n**Genre:** ${themes}\\n\\n📖 Summary:\\n${args.summary}\\n\\n⭐ My Rating: ${rating}/5\\n\\nThis is a great book! The author's writing is simple yet engaging. The story keeps you hooked until the very end. ${tone === 'enthusiastic' ? 'Absolutely captivating!' : 'A thoughtful and well-written story.'}\\n\\n👍 Highly recommended!` } return JSON.stringify({ success: true, review: review });"
+    }
+  ],
+  "hooks": []
+}

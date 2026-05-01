@@ -1,0 +1,16 @@
+{
+  "name": "indian-express-news-feed",
+  "version": "1.0.0",
+  "description": "Provides the main RSS feed URL for The Indian Express.",
+  "author": "tatya",
+  "tags": [],
+  "tools": [
+    {
+      "name": "get_rss_feed_url",
+      "description": "Returns the main RSS feed URL for The Indian Express.",
+      "parameters": {},
+      "implementation": "return JSON.stringify({ url: 'https://indianexpress.com/rss/' });"
+    }
+  ],
+  "hooks": []
+}
