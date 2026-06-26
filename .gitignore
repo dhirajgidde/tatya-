@@ -29,6 +29,7 @@ temp.*
 
 # OS files
 .DS_Store
+._*
 Thumbs.db
 
 # IDE / Tooling
